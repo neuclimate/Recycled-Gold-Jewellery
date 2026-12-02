@@ -1,3 +1,160 @@
 {
-  "records": []
+  "records": [
+    {
+      "supplier_id": "SUP-001",
+      "name": "MMTC-PAMP India Pvt. Ltd.",
+      "category": "refiner",
+      "location": "Gurugram / Pan-India",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "LBMA Good Delivery / RJC / SBTi (Publicly stated; requires onboarding doc copy)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "India's LBMA Good Delivery accredited refinery; target for 24K (999.9) recycled gold bullion/grain."
+    },
+    {
+      "supplier_id": "SUP-002",
+      "name": "Sovereign Metals Limited",
+      "category": "refiner",
+      "location": "Naroda, Ahmedabad, Gujarat",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "RJC CoP / BIS / India Good Delivery / NABL ISO 17025 (Publicly stated; requires doc copy)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "BIS-approved refinery with RJC certification; candidate for 24K recycled grain & scrap toll-refining."
+    },
+    {
+      "supplier_id": "SUP-003",
+      "name": "Gujarat Gold Centre (GGC)",
+      "category": "refiner",
+      "location": "Ahmedabad, Gujarat",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "BIS / NABL Accredited Assay Lab (Publicly stated; requires doc copy)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Low-to-mid MOQ domestic bullion & grain supplier; candidate for 24K grain & assay verification."
+    },
+    {
+      "supplier_id": "SUP-004",
+      "name": "Cascade Star India Pvt. Ltd.",
+      "category": "refiner",
+      "location": "Andheri East, Mumbai",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "Pre-alloyed 14K/18K/22K Casting Grain & Master Alloys (Requires recycled feedstock cert)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Target vendor for converting 24K recycled gold into 14K/18K/22K yellow/rose/white casting grain or supplying master alloys."
+    },
+    {
+      "supplier_id": "SUP-005",
+      "name": "Ransa Inc / Rana Alloys",
+      "category": "refiner",
+      "location": "Mumbai",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "9K/14K/18K/22K Master Alloys & Casting Grain (Requires recycled CoC verification)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Alternate master-alloy & pre-alloyed casting grain supplier for quote benchmarking."
+    },
+    {
+      "supplier_id": "SUP-006",
+      "name": "Greenlab Diamonds / Kira Diam (Surat Direct Growers)",
+      "category": "stone_vendor",
+      "location": "Surat, Gujarat",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "IGI Certified CVD Lab-Grown Diamonds / GJEPC Member (Requires onboarding verification)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Direct CVD grower candidates for low-MOQ (1+ solitaire stone) and certified melee packets."
+    },
+    {
+      "supplier_id": "SUP-007",
+      "name": "Aurament Wholesale / Mira Gems (D2C Low-MOQ LGD)",
+      "category": "stone_vendor",
+      "location": "Mumbai / Surat",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "IGI / SGL Lab-Grown Diamonds (Requires GJEPC & invoice/cert check)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Flexible low-MOQ loose IGI diamond & D2C mounting partners."
+    },
+    {
+      "supplier_id": "SUP-008",
+      "name": "Bombay Assay Company (Kolkata Hub)",
+      "category": "assay_lab",
+      "location": "Gems & Jewellery Park, Ankurhati, Domjur, Howrah",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "BIS Recognized AHC & Fire Assay / Melting (Verify active BIS recognition no.)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Primary Kolkata metro melting, fire-assay, and BIS HUID hallmarking partner candidate."
+    },
+    {
+      "supplier_id": "SUP-009",
+      "name": "Kalika Hallmarking & Assay Centre",
+      "category": "assay_lab",
+      "location": "Burrabazar, Kolkata",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "BIS Recognized AHC / Same-day XRF & Laser HUID (Verify active BIS license)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Central Kolkata rapid XRF purity testing & BIS HUID hallmarking candidate near Bowbazar."
+    },
+    {
+      "supplier_id": "SUP-010",
+      "name": "Kolkata Partner A — CAD & Vacuum Casting House (Bowbazar / Ankurhati Shortlist)",
+      "category": "goldsmith",
+      "location": "Bowbazar / Ankurhati, Kolkata",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "GST + Trade License + Job-Work Contract (Pending local audit & trial cast)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Shortlist targets (e.g. Golden Roller Casting Co., Bhowmick Casting Centre, Ankurhati CFC units) for 14K/18K/22K CAD wax-to-casting job work."
+    },
+    {
+      "supplier_id": "SUP-011",
+      "name": "Kolkata Partner B — 22K Bengal Karigar Workshop (Bowbazar / Maniktala Shortlist)",
+      "category": "goldsmith",
+      "location": "Bowbazar / Maniktala, Kolkata",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "GST + Karigar KYC + Job-Work Wastage Agreement (Pending audit)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Specialist in handcrafted 22K Bengal karigari, filing, and acid-finish/mirror polishing."
+    },
+    {
+      "supplier_id": "SUP-012",
+      "name": "Kolkata Partner C — LGD Setting & Finishing Bench (Bowbazar / Park Street Belt)",
+      "category": "goldsmith",
+      "location": "Kolkata",
+      "kyc_verified": false,
+      "certifications": [
+        { "standard": "GST + Karigar KYC + Micro-Pave / Solitaire Setting SLA (Pending audit)", "cert_number": "PENDING_DOC", "valid_until": null, "verified": false }
+      ],
+      "status": "prospective",
+      "founder_approval_ref": null,
+      "notes": "Dedicated lab-grown diamond solitaire & micro-pave setter handling 14K/18K precision prongs."
+    }
+  ]
 }

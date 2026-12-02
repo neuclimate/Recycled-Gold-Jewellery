@@ -1,3 +1,79 @@
 {
-  "requests": []
+  "requests": [
+    {
+      "request_id": "APR-001",
+      "created_at": "2026-12-03T01:57:00Z",
+      "category": "supplier",
+      "originating_agent": "01-Procurement",
+      "ceo_reviewed": true,
+      "ceo_review_notes": "Shortlisted India refiners, 14K/18K/22K alloy grain houses, Surat LGD growers, and Kolkata BIS AHCs as prospective; cleared for Founder Gate 1 KYC & outreach sign-off.",
+      "summary": "Approve vendor outreach, KYC collection, and sample quote benchmarking for SUP-001 through SUP-009.",
+      "amount": 0,
+      "currency": "INR",
+      "linked_ids": { "supplier_ids": ["SUP-001", "SUP-002", "SUP-003", "SUP-004", "SUP-005", "SUP-006", "SUP-007", "SUP-008", "SUP-009"] },
+      "status": "pending",
+      "decided_at": null,
+      "founder_notes": null
+    },
+    {
+      "request_id": "APR-002",
+      "created_at": "2026-12-03T01:57:00Z",
+      "category": "supplier",
+      "originating_agent": "03-Manufacturing",
+      "ceo_reviewed": true,
+      "ceo_review_notes": "Reviewed 3-partner Kolkata contractual model (CAD/Casting, 22K Karigar, LGD Setter) with <=2.5-3.5% wastage cap & 100% scrap return.",
+      "summary": "Approve Kolkata 3-partner contractual goldsmith audit & trial job-work contract framework (SUP-010..012).",
+      "amount": 0,
+      "currency": "INR",
+      "linked_ids": { "supplier_ids": ["SUP-010", "SUP-011", "SUP-012"] },
+      "status": "pending",
+      "decided_at": null,
+      "founder_notes": null
+    },
+    {
+      "request_id": "APR-003",
+      "created_at": "2026-12-03T01:57:00Z",
+      "category": "purchase",
+      "originating_agent": "01-Procurement",
+      "ceo_reviewed": true,
+      "ceo_review_notes": "Budget reserve aligned with INR 2L capital split; individual lot POs still require specific vendor quote approval prior to transfer.",
+      "summary": "Earmark INR 1,45,000 MTO Recycled Gold Float (14K/18K/22K) pending specific vendor quotes.",
+      "amount": 145000,
+      "currency": "INR",
+      "linked_ids": {},
+      "status": "pending",
+      "decided_at": null,
+      "founder_notes": null
+    },
+    {
+      "request_id": "APR-004",
+      "created_at": "2026-12-03T01:57:00Z",
+      "category": "payment",
+      "originating_agent": "08-Finance-Accounts",
+      "ceo_reviewed": true,
+      "ceo_review_notes": "Verified INR 55,000 non-gold operating split (25k BIS/Cards + 20k Micro-Creator/Reels Kit + 10k Infra); actual invoices still matched 3-way before payout.",
+      "summary": "Approve INR 55,000 Sprint 2 Ops Budget Envelope (BIS/Packaging/QR Cards INR 25k, Creator/Toll-Refining Kit INR 20k, Infra INR 10k).",
+      "amount": 55000,
+      "currency": "INR",
+      "linked_ids": {},
+      "status": "pending",
+      "decided_at": null,
+      "founder_notes": null
+    },
+    {
+      "request_id": "APR-005",
+      "created_at": "2026-12-03T01:57:00Z",
+      "category": "launch_or_policy",
+      "originating_agent": "06-Sales-Ecommerce",
+      "ceo_reviewed": true,
+      "ceo_review_notes": "Policy protects INR 2L liquidity via 15-day Kolkata QC/HUID check while matching competitor 100% Exchange / 80% Buyback guarantees.",
+      "summary": "Approve Draft Exchange & Buyback Policy (100% Lifetime Exchange / 80% Buyback) and Dual IBJA vs Buffered MSRP Pricing Pilot.",
+      "amount": 0,
+      "currency": "INR",
+      "linked_ids": {},
+      "status": "pending",
+      "decided_at": null,
+      "founder_notes": null
+    }
+  ]
 }

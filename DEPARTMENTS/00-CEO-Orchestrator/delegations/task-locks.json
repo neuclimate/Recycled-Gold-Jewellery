@@ -1,18 +1,33 @@
 {
   "locks": {
-    "SPRINT1-BRAND": {
-      "owner_agent": "05-Marketing",
-      "scope": "COMPANY/Brand_Guidelines.md, DEPARTMENTS/05-Marketing/branding/, Canva templates",
+    "SPRINT2-PROCUREMENT-14-18-22K": {
+      "owner_agent": "01-Procurement",
+      "scope": "14K/18K/22K recycled gold procurement channel, supplier shortlist (SUP-001..012), DATABASE/Suppliers/suppliers.json",
       "status": "completed"
     },
-    "SPRINT1-STOREFRONT": {
-      "owner_agent": "06-Sales-Ecommerce",
-      "scope": "storefront/ Next.js MVP + INR/IBJA pricing display",
+    "SPRINT2-KOLKATA-KARIGARS": {
+      "owner_agent": "03-Manufacturing",
+      "scope": "Kolkata 3-partner contractual goldsmith shortlist & job-work contract framework",
       "status": "completed"
     },
-    "SPRINT1-QR-PASSPORT": {
+    "SPRINT2-BIS-AML-QC": {
       "owner_agent": "04-Quality-Compliance",
-      "scope": "storefront/src/app/passport/[traceId]/ QR Digital Passport route",
+      "scope": "BIS Manak Online dossier, Kolkata AHC directory, Scrap Toll-Refining AML/KYC & Assay SOP",
+      "status": "completed"
+    },
+    "SPRINT2-EXCHANGE-BUYBACK": {
+      "owner_agent": "06-Sales-Ecommerce",
+      "scope": "100% Lifetime Upgrade Exchange & 80% Cash Buyback policy + storefront /guarantee page",
+      "status": "completed"
+    },
+    "SPRINT2-MARKETING-WEDGE": {
+      "owner_agent": "05-Marketing",
+      "scope": "INR 20,000 Micro-Creator Kit + Kolkata Old-Gold Toll-Refining & Self-Purchasing Reels plan",
+      "status": "completed"
+    },
+    "SPRINT2-FINANCE-GSHEET": {
+      "owner_agent": "08-Finance-Accounts",
+      "scope": "INR 2,00,000 allocation budget, live Google Sheets Ledger, Gate 1-5 Approval Packets in 09-Founder-Approvals/",
       "status": "completed"
     }
   }

@@ -75,6 +75,9 @@ export default function RootLayout({
               <Link href="/passport" className="hover:text-[#9a6f1f] transition">
                 QR Passport Verify
               </Link>
+              <Link href="/guarantee" className="hover:text-[#9a6f1f] transition">
+                Exchange &amp; Buyback
+              </Link>
               <Link
                 href="/#kolkata-salon"
                 className="rounded-full border border-[#c99738] bg-[#11382b] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#e5c158] hover:bg-[#194d3c] transition"
