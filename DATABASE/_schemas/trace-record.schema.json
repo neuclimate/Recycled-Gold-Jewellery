@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trace-record.schema.json",
+  "title": "Recycled Gold Traceability & QC Record",
+  "type": "object",
+  "required": ["trace_id", "supplier_id", "lot_id", "batch_id", "sku", "hallmark_standard", "qc_verdict"],
+  "properties": {
+    "trace_id": { "type": "string", "pattern": "^TRC-[0-9]{3,}$" },
+    "supplier_id": { "type": "string", "pattern": "^SUP-[0-9]{3,}$" },
+    "lot_id": { "type": "string", "pattern": "^LOT-[0-9]{8}-[0-9]{3,}$" },
+    "batch_id": { "type": "string", "pattern": "^BATCH-[0-9]{3,}$" },
+    "sku": { "type": "string", "pattern": "^SKU-[A-Z0-9-]+$" },
+    "hallmark_standard": { "type": "string", "enum": ["BIS_HUID", "UK_ASSAY", "EU_COMMON", "CUSTOM"] },
+    "hallmark_code": { "type": ["string", "null"] },
+    "assay_purity_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "recycled_cert_ref": { "type": "string" },
+    "qc_verdict": { "type": "string", "enum": ["pass", "hold", "fail"] },
+    "verified_by": { "type": "string" },
+    "verified_at": { "type": "string" }
+  }
+}

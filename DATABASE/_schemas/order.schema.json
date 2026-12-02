@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "order.schema.json",
+  "title": "Customer Sales Order",
+  "type": "object",
+  "required": ["order_id", "channel", "order_date", "items", "total_amount", "currency", "payment_status", "fulfillment_status"],
+  "properties": {
+    "order_id": { "type": "string", "pattern": "^ORD-[0-9]{3,}$" },
+    "channel": { "type": "string", "enum": ["online", "offline", "bespoke"] },
+    "order_date": { "type": "string" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sku", "qty", "unit_price", "trace_id"],
+        "properties": {
+          "sku": { "type": "string" },
+          "qty": { "type": "integer", "minimum": 1 },
+          "unit_price": { "type": "number", "minimum": 0 },
+          "trace_id": { "type": "string", "pattern": "^TRC-[0-9]{3,}$" }
+        }
+      }
+    },
+    "total_amount": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string" },
+    "payment_status": { "type": "string", "enum": ["pending", "paid", "refunded"] },
+    "fulfillment_status": { "type": "string", "enum": ["pending", "dispatched", "delivered", "returned"] }
+  }
+}

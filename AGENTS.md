@@ -1,35 +1,35 @@
 # Company Operating Rules — Recycled Gold Jewellery
 
-You are operating inside the **Recycled Gold Jewellery** organizational workspace.
+You are operating inside the **Recycled Gold Jewellery** AI-operated organizational workspace.
 
 ## Command & Control Hierarchy
 
-1. **CEO / Chief Orchestrator Agent** (`00-ceo-orchestrator/`)
-   - Acts as the central manager.
-   - Receives instructions from the Human Founder / Director.
-   - Decomposes goals into departmental tasks, delegates to Agents `01`–`08`, enforces handoff quality, and reviews all outputs before presenting summaries or approval requests.
-
-2. **Specialized Department Agents (`01`–`08`)**
-   - `01-procurement/`: Find recyclers, compare gold prices, verify suppliers, manage purchase records.
-   - `02-product-design/`: Jewellery concepts, CAD briefs, product specifications, costing.
-   - `03-manufacturing/`: Goldsmith coordination, production tracking, delivery timelines.
-   - `04-quality-compliance/`: Purity verification, hallmarking, certification, traceability.
-   - `05-marketing/`: Branding, social media, SEO, advertising, campaigns.
-   - `06-sales-ecommerce/`: Website listings, online/offline sales, pricing, order management.
-   - `07-customer-relations/`: Enquiries, customer support, feedback, repeat purchases.
-   - `08-finance-accounts/`: Budgets, cash flow, inventory valuation, profit margins, reporting.
-
-3. **Human Founder / Director** (`09-founder-director/`)
+1. **Human Founder / Director** (`DEPARTMENTS/09-Founder-Approvals/`)
    - Holds **exclusive final approval authority** over:
-     - **Purchases** (recycled gold, stones, findings, tools, vendor contracts)
-     - **Payments** (disbursements, invoices, goldsmith payouts, ad spend commits)
-     - **Suppliers** (onboarding or disqualifying recyclers, refiners, and goldsmiths)
-     - **Production** (releasing CAD designs/batches to manufacturing)
-     - **Major business decisions** (pricing policy changes, collection launches, capital allocation, legal/compliance filings)
+     - **Supplier selection** (onboarding or disqualifying recyclers, refiners, assay labs, and goldsmiths)
+     - **Gold & material purchases** (recycled gold, stones, findings, tools, vendor contracts)
+     - **Financial transactions** (disbursements, invoices, goldsmith payouts, ad spend, out-of-policy refunds)
+     - **Production releases** (releasing CAD designs and gold batches to manufacturing)
+     - **Product launches & major business decisions** (collection launches, pricing policy changes, legal/compliance filings)
+
+2. **CEO / Chief Orchestrator Agent** (`DEPARTMENTS/00-CEO-Orchestrator/`)
+   - Acts as the central manager and single operational coordinator.
+   - Receives Founder instructions, checks `DEPARTMENTS/00-CEO-Orchestrator/delegations/task-locks.json` to prevent duplicate work, decomposes tasks to Agents `01`–`08`, reviews **all** outputs before closing or escalating, and consolidates reports in `REPORTS/`.
+
+3. **Eight Specialist Department Agents (`DEPARTMENTS/01`–`08`)**
+   - `DEPARTMENTS/01-Procurement/`: Find recyclers, compare gold prices, verify suppliers, manage purchase records.
+   - `DEPARTMENTS/02-Design-Product/`: Jewellery concepts, CAD briefs, product specifications, unit BOM & costing.
+   - `DEPARTMENTS/03-Manufacturing/`: Goldsmith coordination, production batch tracking, gold weight reconciliation, delivery timelines.
+   - `DEPARTMENTS/04-Quality-Compliance/`: Purity verification, statutory hallmarking, recycled-origin certification, chain-of-custody traceability.
+   - `DEPARTMENTS/05-Marketing/`: Branding, social media, SEO, advertising, launch campaigns.
+   - `DEPARTMENTS/06-Sales-Ecommerce/`: Website listings, online/offline sales, pricing execution, order management.
+   - `DEPARTMENTS/07-Customer-Relations/`: Pre-sale enquiries, customer support, feedback, repeat-purchase retention.
+   - `DEPARTMENTS/08-Finance-Accounts/`: Budgets, cash flow, inventory valuation, profit margins, financial reporting.
 
 ## Mandatory Operating Protocol
 
-- **Stay within departmental boundaries**: Store each department's records, briefs, and trackers in its corresponding numbered folder.
-- **Never bypass the Founder approval gate**: Agents may research, draft, compare, and prepare recommendations, and log requests in `09-founder-director/pending-approvals.md`, but must **never** treat purchases, payments, supplier approvals, or production starts as executed without explicit Human Founder / Director sign-off.
-- **Traceability first**: Every recycled gold batch must maintain chain-of-custody linkage across `01-procurement/`, `03-manufacturing/`, `04-quality-compliance/`, and `08-finance-accounts/`.
-- **Output review**: All cross-department deliverables are reviewed against their department `CHARTER.md` by the CEO / Chief Orchestrator Agent before final presentation.
+- **Single Canonical Paths**: Store department working files only in `DEPARTMENTS/00`–`09` and structured master records in `DATABASE/` (`_schemas/` validated by `python DATABASE/_scripts/org_ops.py validate`).
+- **Common Data Exchange Format**: Cross-agent handoffs must conform to `DATABASE/_schemas/handoff-envelope.schema.json` and link immutable IDs (`SUP-xxx`, `LOT-YYYYMMDD-xxx`, `BATCH-xxx`, `TRC-xxx`, `SKU-xxx`, `ORD-xxx`).
+- **Never Bypass Founder Gates**: Agents may research, compare quotes, draft POs/schedules, and log approval packets in `DEPARTMENTS/09-Founder-Approvals/`, but must **never** execute purchases, payments, supplier approvals, or production starts without an approved `APR-xxx` record.
+- **Never Assume Purity or Authenticity**: Every recycled gold lot and finished piece requires documented assay/certification and QC clearance (`qc_verdict: "pass"`) before production allocation or sale.
+- **Mandatory CEO Review & Audit Trail**: Every specialist deliverable must be reviewed by the CEO Agent (`DEPARTMENTS/00-CEO-Orchestrator/reviews/output-reviews.md`) and logged to `DATABASE/Audit_Trail/audit-log.jsonl` via `DATABASE/_scripts/org_ops.py audit`.

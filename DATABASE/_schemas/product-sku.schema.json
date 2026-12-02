@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product-sku.schema.json",
+  "title": "Jewellery Product SKU",
+  "type": "object",
+  "required": ["sku", "name", "category", "karatage", "target_weight_g", "estimated_unit_cost", "status"],
+  "properties": {
+    "sku": { "type": "string", "pattern": "^SKU-[A-Z0-9-]+$" },
+    "name": { "type": "string" },
+    "collection": { "type": "string" },
+    "category": { "type": "string", "enum": ["ring", "necklace", "earring", "bracelet", "pendant", "bangle", "bespoke"] },
+    "karatage": { "type": "string" },
+    "alloy_color": { "type": "string" },
+    "target_weight_g": { "type": "number", "exclusiveMinimum": 0 },
+    "wastage_allowance_pct": { "type": "number", "minimum": 0, "maximum": 25 },
+    "estimated_unit_cost": { "type": "number", "minimum": 0 },
+    "retail_price": { "type": ["number", "null"], "minimum": 0 },
+    "currency": { "type": "string" },
+    "status": { "type": "string", "enum": ["concept", "cad_ready", "costed", "approved_for_production", "active_listing", "archived"] }
+  }
+}

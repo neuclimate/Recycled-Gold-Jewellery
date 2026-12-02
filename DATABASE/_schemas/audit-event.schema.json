@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audit-event.schema.json",
+  "title": "Immutable Audit Trail Event",
+  "type": "object",
+  "required": ["event_id", "timestamp", "actor_agent", "action", "entity_type", "entity_id", "ceo_reviewed"],
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^EVT-[0-9]{3,}$" },
+    "timestamp": { "type": "string" },
+    "actor_agent": { "type": "string" },
+    "action": { "type": "string" },
+    "entity_type": { "type": "string" },
+    "entity_id": { "type": "string" },
+    "ceo_reviewed": { "type": "boolean" },
+    "founder_approval_ref": { "type": ["string", "null"] },
+    "details": { "type": "object" }
+  }
+}

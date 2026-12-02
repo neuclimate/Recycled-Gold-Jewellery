@@ -1,0 +1,11 @@
+{
+  "name": "executive_audit_report",
+  "description": "Run cross-department operational checks and generate a CEO-consolidated executive status summary.",
+  "entry": "executive_audit_report.py",
+  "args": {
+    "type": "object",
+    "properties": {
+      "period": { "type": "string", "description": "Reporting period label (e.g. 2026-W49)" }
+    }
+  }
+}

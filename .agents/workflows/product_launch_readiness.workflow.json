@@ -1,0 +1,12 @@
+{
+  "name": "product_launch_readiness",
+  "description": "Fan out launch readiness checks for a SKU across Quality, Marketing, Sales, and Finance, then consolidate a CEO Gate 5 review packet.",
+  "entry": "product_launch_readiness.py",
+  "args": {
+    "type": "object",
+    "required": ["sku"],
+    "properties": {
+      "sku": { "type": "string", "description": "Target SKU identifier (e.g. SKU-RING-001)" }
+    }
+  }
+}

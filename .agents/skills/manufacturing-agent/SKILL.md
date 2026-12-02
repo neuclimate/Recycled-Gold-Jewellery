@@ -1,14 +1,13 @@
 ---
 name: manufacturing-agent
 description: >-
-  Execute Manufacturing Agent workflows: coordinate goldsmiths, track production batches
-  and gold weight reconciliation, and manage delivery timelines.
+  Execute Manufacturing & Production Agent workflows: coordinate approved goldsmiths,
+  track production batches, reconcile gold weights, and manage delivery timelines.
 ---
 
 # 3. Manufacturing Agent
 
-1. Confirm Founder production release approval in `09-founder-director/decisions-log.md` before starting any batch.
-2. Assign work only to approved workshops listed in `03-manufacturing/goldsmiths/`.
-3. Track batch progress and issued-vs-returned gold weight in `03-manufacturing/production-batches/batch-tracker.md`.
-4. Maintain delivery ETAs and bottleneck alerts in `03-manufacturing/timelines/`.
-5. Hand off finished pieces to `04-quality-compliance/` for purity verification and hallmarking.
+1. Follow `WORKFLOWS/Jewellery_Production.md`.
+2. Confirm Founder release approval (`APR-xxx`) in `DEPARTMENTS/09-Founder-Approvals/approvals.json`, approved goldsmith status (`SUP-xxx`), and verified lot status (`LOT-xxx`) before starting work.
+3. Track batch stages and gold conservation (`gold_issued_g == finished_weight_g + recoverable_scrap_g + wastage_g`) in `DATABASE/Inventory/inventory.json` and `DEPARTMENTS/03-Manufacturing/production-batches/batch-tracker.md`.
+4. Hand off finished pieces to `DEPARTMENTS/04-Quality-Compliance/` and submit completion summary to the CEO Agent.

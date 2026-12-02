@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "production-batch.schema.json",
+  "title": "Manufacturing Production Batch",
+  "type": "object",
+  "required": ["batch_id", "sku", "quantity", "goldsmith_id", "lot_id", "gold_issued_g", "stage"],
+  "properties": {
+    "batch_id": { "type": "string", "pattern": "^BATCH-[0-9]{3,}$" },
+    "sku": { "type": "string", "pattern": "^SKU-[A-Z0-9-]+$" },
+    "quantity": { "type": "integer", "minimum": 1 },
+    "goldsmith_id": { "type": "string", "pattern": "^SUP-[0-9]{3,}$" },
+    "lot_id": { "type": "string", "pattern": "^LOT-[0-9]{8}-[0-9]{3,}$" },
+    "gold_issued_g": { "type": "number", "exclusiveMinimum": 0 },
+    "finished_weight_g": { "type": "number", "minimum": 0 },
+    "recoverable_scrap_g": { "type": "number", "minimum": 0 },
+    "wastage_g": { "type": "number", "minimum": 0 },
+    "stage": { "type": "string", "enum": ["pending_founder", "released", "casting", "stone_setting", "polishing", "qc_pending", "completed", "hold"] },
+    "target_delivery_date": { "type": "string" },
+    "founder_approval_ref": { "type": ["string", "null"] }
+  }
+}

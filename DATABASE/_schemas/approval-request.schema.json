@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "approval-request.schema.json",
+  "title": "Human Founder / Director Approval Checkpoint",
+  "type": "object",
+  "required": ["request_id", "created_at", "category", "originating_agent", "ceo_reviewed", "summary", "status"],
+  "properties": {
+    "request_id": { "type": "string", "pattern": "^APR-[0-9]{3,}$" },
+    "created_at": { "type": "string" },
+    "category": { "type": "string", "enum": ["supplier", "purchase", "payment", "production", "launch_or_policy"] },
+    "originating_agent": { "type": "string" },
+    "ceo_reviewed": { "type": "boolean" },
+    "ceo_review_notes": { "type": "string" },
+    "summary": { "type": "string" },
+    "amount": { "type": ["number", "null"] },
+    "currency": { "type": ["string", "null"] },
+    "linked_ids": { "type": "object" },
+    "status": { "type": "string", "enum": ["pending", "approved", "rejected", "deferred"] },
+    "decided_at": { "type": ["string", "null"] },
+    "founder_notes": { "type": ["string", "null"] }
+  }
+}

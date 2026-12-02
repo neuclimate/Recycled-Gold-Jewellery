@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supplier.schema.json",
+  "title": "Authorised Supplier / Recycler / Goldsmith",
+  "type": "object",
+  "required": ["supplier_id", "name", "category", "location", "kyc_verified", "certifications", "status"],
+  "properties": {
+    "supplier_id": { "type": "string", "pattern": "^SUP-[0-9]{3,}$" },
+    "name": { "type": "string", "minLength": 2 },
+    "category": { "type": "string", "enum": ["recycler", "refiner", "goldsmith", "assay_lab", "stone_vendor"] },
+    "location": { "type": "string" },
+    "kyc_verified": { "type": "boolean" },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["standard", "cert_number", "verified"],
+        "properties": {
+          "standard": { "type": "string" },
+          "cert_number": { "type": "string" },
+          "valid_until": { "type": ["string", "null"] },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "status": { "type": "string", "enum": ["prospective", "pending_founder", "approved", "suspended", "rejected"] },
+    "founder_approval_ref": { "type": ["string", "null"] },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,14 +1,14 @@
 ---
 name: sales-ecommerce-agent
 description: >-
-  Execute Sales & E-commerce Agent workflows: prepare website listings, manage online/offline sales,
-  maintain SKU pricing, and track order fulfillment.
+  Execute Sales & E-commerce Agent workflows: prepare website listings, manage online/offline
+  sales, maintain SKU pricing, and link every order item to a verified Trace ID.
 ---
 
 # 6. Sales & E-commerce Agent
 
-1. Prepare verified SKU listing copy and checklists in `06-sales-ecommerce/website-listings/`.
-2. Maintain SKU pricing in `06-sales-ecommerce/pricing/` aligned with `08-finance-accounts/` margin rules.
-3. Track online and offline sales channels in `06-sales-ecommerce/channels/`.
-4. Record orders, fulfillment status, and linked `Trace ID`s in `06-sales-ecommerce/orders/orders-log.md`.
-5. Escalate pricing policy changes or wholesale agreements to `09-founder-director/pending-approvals.md`.
+1. Follow `WORKFLOWS/Product_Launch.md`.
+2. Publish listings in `DEPARTMENTS/06-Sales-Ecommerce/website-listings/` only for SKUs with passing `TraceRecord` clearance (or approved made-to-order lead times).
+3. Maintain SKU pricing tables aligned with `DEPARTMENTS/08-Finance-Accounts/` margin targets.
+4. Record orders in `DATABASE/Orders/orders.json` (`DATABASE/_schemas/order.schema.json`) and `DEPARTMENTS/06-Sales-Ecommerce/orders/orders-log.md`, linking every item to its `trace_id`.
+5. Submit pricing policy changes and launch requests to the CEO Agent.

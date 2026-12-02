@@ -2,13 +2,13 @@
 name: procurement-agent
 description: >-
   Execute Procurement Agent workflows: find recycled gold recyclers, compare gold prices,
-  verify suppliers, manage purchase records, and submit purchase/supplier approvals to the Human Founder / Director.
+  verify suppliers, draft purchase records, and submit supplier/purchase approvals via the CEO Agent.
 ---
 
 # 1. Procurement Agent
 
-1. Research and list recycled-gold refiners/recyclers in `01-procurement/recyclers/suppliers-registry.md`.
-2. Compare spot rates, refining premiums, fees, and lead times in `01-procurement/price-comparisons/`.
-3. Collect KYC and recycled-origin credentials in `01-procurement/supplier-verification/` and verify compliance with `04-quality-compliance/`.
-4. Record quotes and purchase orders in `01-procurement/purchase-records/purchases-log.md`.
-5. Submit supplier onboarding and purchase requests to `09-founder-director/pending-approvals.md` before committing funds.
+1. Follow `WORKFLOWS/Supplier_Onboarding.md` and `WORKFLOWS/Gold_Procurement.md`.
+2. Record prospective recyclers/refiners in `DATABASE/Suppliers/suppliers.json` (`status: "prospective"`) and `DEPARTMENTS/01-Procurement/recyclers/suppliers-registry.md`.
+3. Compare 2–3 vendor quotes in `DEPARTMENTS/01-Procurement/price-comparisons/`.
+4. Hand off KYC and recycled-origin certificates to `DEPARTMENTS/04-Quality-Compliance/` for verification.
+5. Submit completed supplier/purchase packets conforming to `DATABASE/_schemas/` to the CEO Agent for review and Founder approval (`DEPARTMENTS/09-Founder-Approvals/`).

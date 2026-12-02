@@ -1,49 +1,47 @@
-# Recycled Gold Jewellery — AI-Orchestrated Organizational Structure
+# Recycled Gold Jewellery — AI-Orchestrated Company
 
-This repository houses the organizational hierarchy, corporate policies, workflows, agent definitions, operational databases, and reporting structure for **Recycled Gold Jewellery**.
+An AI-operated fine jewellery organization built around **100% verified recycled gold**, **professional goldsmith manufacturing**, **strict chain-of-custody traceability**, and **Founder-gated financial and operational approvals**.
 
 ## Organizational Hierarchy
 
 ```mermaid
 flowchart TD
-    CEO["👑 CEO / Chief Orchestrator Agent<br/>Receives instructions, delegates tasks & reviews outputs"]
+    FOUNDER["Human Founder / Director<br/>Approves suppliers, purchases, payments, production & launches"]
+    CEO["CEO / Chief Orchestrator Agent<br/>Task routing, anti-duplication lock, output QA & reporting"]
 
-    CEO --> D1["1. Procurement Agent<br/>Find recyclers, compare gold prices,<br/>verify suppliers & purchase records"]
-    CEO --> D2["2. Product & Design Agent<br/>Jewellery concepts, CAD briefs,<br/>product specifications & costing"]
-    CEO --> D3["3. Manufacturing Agent<br/>Goldsmith coordination, production<br/>tracking & delivery timelines"]
-    CEO --> D4["4. Quality & Compliance Agent<br/>Purity verification, hallmarking,<br/>certification & traceability"]
-    CEO --> D5["5. Marketing Agent<br/>Branding, social media, SEO,<br/>advertising & campaigns"]
-    CEO --> D6["6. Sales & E-commerce Agent<br/>Website listings, online/offline sales,<br/>pricing & order management"]
-    CEO --> D7["7. Customer Relations Agent<br/>Enquiries, customer support,<br/>feedback & repeat purchases"]
-    CEO --> D8["8. Finance & Accounts Agent<br/>Budgets, cash flow, inventory valuation,<br/>profit margins & reporting"]
+    FOUNDER <-->|"Instructions & Approval Gates"| CEO
 
-    D1 & D2 & D3 & D4 & D5 & D6 & D7 & D8 --> FOUNDER["Human Founder / Director<br/>Approves purchases, payments, suppliers, production & major business decisions"]
+    CEO --> D1["1. Procurement"]
+    CEO --> D2["2. Design & Product"]
+    CEO --> D3["3. Manufacturing"]
+    CEO --> D4["4. Quality & Compliance"]
+    CEO --> D5["5. Marketing"]
+    CEO --> D6["6. Sales & E-commerce"]
+    CEO --> D7["7. Customer Relations"]
+    CEO --> D8["8. Finance & Accounts"]
 ```
 
-## Core Repository Structure
+## Canonical Repository Architecture
 
-| Path | Purpose |
-| :--- | :--- |
-| [`COMPANY/`](./COMPANY/Business_Strategy.md) | Corporate strategy ([Business_Strategy.md](./COMPANY/Business_Strategy.md)), [Company_Policies.md](./COMPANY/Company_Policies.md), and [Brand_Guidelines.md](./COMPANY/Brand_Guidelines.md) |
-| [`DEPARTMENTS/`](./DEPARTMENTS/) | Functional department folders (`Procurement`, `Design`, `Manufacturing`, `Quality_Compliance`, `Marketing`, `Sales`, `Customer_Service`, `Finance`) |
-| [`.agents/agents/`](./.agents/agents/) | Role definitions for the 8 specialized department agents |
-| [`.agents/skills/`](./.agents/skills/) | Antigravity auto-discovered role skills (`SKILL.md`) for CEO and Departments `01`–`08` |
-| [`WORKFLOWS/`](./WORKFLOWS/) | Standard operating procedures: [Supplier_Onboarding.md](./WORKFLOWS/Supplier_Onboarding.md), [Gold_Procurement.md](./WORKFLOWS/Gold_Procurement.md), [Jewellery_Production.md](./WORKFLOWS/Jewellery_Production.md), [Product_Launch.md](./WORKFLOWS/Product_Launch.md) |
-| [`DATABASE/`](./DATABASE/) | Master operational data (`Suppliers`, `Inventory`, `Products`, `Orders`) |
-| [`REPORTS/`](./REPORTS/) | Executive, financial, and operational reports |
-| [`org/`](./org/org-chart.md) | Organizational chart and Human Founder / Director approval matrix |
-
-## Numbered Command & Execution Workspaces
-
-| Path | Role | Responsibility Summary |
+| Layer | Path | Purpose |
 | :--- | :--- | :--- |
-| [`00-ceo-orchestrator/`](./00-ceo-orchestrator/CHARTER.md) | **CEO / Chief Orchestrator Agent** | Central manager — receives instructions, delegates tasks, reviews outputs |
-| [`01-procurement/`](./01-procurement/CHARTER.md) | **1. Procurement Agent** | Recyclers, gold price comparison, supplier verification, purchase records |
-| [`02-product-design/`](./02-product-design/CHARTER.md) | **2. Product & Design Agent** | Jewellery concepts, CAD briefs, product specifications, costing |
-| [`03-manufacturing/`](./03-manufacturing/CHARTER.md) | **3. Manufacturing Agent** | Goldsmith coordination, production tracking, delivery timelines |
-| [`04-quality-compliance/`](./04-quality-compliance/CHARTER.md) | **4. Quality & Compliance Agent** | Purity verification, hallmarking, certification, traceability |
-| [`05-marketing/`](./05-marketing/CHARTER.md) | **5. Marketing Agent** | Branding, social media, SEO, advertising, campaigns |
-| [`06-sales-ecommerce/`](./06-sales-ecommerce/CHARTER.md) | **6. Sales & E-commerce Agent** | Website listings, online/offline sales, pricing, order management |
-| [`07-customer-relations/`](./07-customer-relations/CHARTER.md) | **7. Customer Relations Agent** | Enquiries, customer support, feedback, repeat purchases |
-| [`08-finance-accounts/`](./08-finance-accounts/CHARTER.md) | **8. Finance & Accounts Agent** | Budgets, cash flow, inventory valuation, profit margins, reporting |
-| [`09-founder-director/`](./09-founder-director/CHARTER.md) | **Human Founder / Director** | Final approval authority for purchases, payments, suppliers, production & major decisions |
+| **Root Governance** | [AGENTS.md](./AGENTS.md) | Company-wide command rules, Founder checkpoints & anti-duplication protocol |
+| **Corporate Docs** | [`COMPANY/`](./COMPANY/Business_Strategy.md) | [Business Strategy](./COMPANY/Business_Strategy.md), [Company Policies](./COMPANY/Company_Policies.md), [Brand Guidelines](./COMPANY/Brand_Guidelines.md), [Org Chart](./COMPANY/Org_Chart.md) |
+| **Departments** | [`DEPARTMENTS/`](./DEPARTMENTS/) | Canonical workspaces `00-CEO-Orchestrator` through `09-Founder-Approvals` |
+| **Agent Specs & Skills** | [`.agents/`](./.agents/) | Role definitions ([`.agents/agents/`](./.agents/agents/)), skills ([`.agents/skills/`](./.agents/skills/)), and `run_workflow` scripts ([`.agents/workflows/`](./.agents/workflows/)) |
+| **SOP Workflows** | [`WORKFLOWS/`](./WORKFLOWS/) | [Supplier Onboarding](./WORKFLOWS/Supplier_Onboarding.md), [Gold Procurement](./WORKFLOWS/Gold_Procurement.md), [Product Design](./WORKFLOWS/Product_Design.md), [Jewellery Production](./WORKFLOWS/Jewellery_Production.md), [Quality Verification](./WORKFLOWS/Quality_Verification.md), [Product Launch](./WORKFLOWS/Product_Launch.md) |
+| **System of Record** | [`DATABASE/`](./DATABASE/) | JSON/JSONL records, [JSON Schemas](./DATABASE/_schemas/), [Audit Trail](./DATABASE/Audit_Trail/audit-log.jsonl), and [`org_ops.py`](./DATABASE/_scripts/org_ops.py) validator |
+| **Executive Reports** | [`REPORTS/`](./REPORTS/) | Consolidated CEO, financial, inventory & traceability reports |
+
+## Quick Verification Commands
+
+```bash
+# Validate all DATABASE records, Founder approval gates, gold reconciliation, and traceability
+python DATABASE/_scripts/org_ops.py validate
+
+# Generate the consolidated executive status report
+python DATABASE/_scripts/org_ops.py report
+
+# Run governance & traceability unit tests
+python -m unittest discover -s DATABASE/_scripts -p "test_*.py" -v
+```
