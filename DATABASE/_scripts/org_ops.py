@@ -1,5 +1,5 @@
-"""Operational validation, governance enforcement, audit trail, and reporting CLI
-for the Recycled Gold Jewellery AI-operated organization.
+"""Operational validation, governance enforcement, audit trail, pricing evaluation,
+and reporting CLI for the Recycled Gold Jewellery AI-operated organization.
 """
 
 from __future__ import annotations
@@ -11,6 +11,13 @@ from pathlib import Path
 import re
 import sys
 from typing import Any
+
+KARAT_PURITY = {
+    "24K": 0.999,
+    "22K": 0.916,
+    "18K": 0.750,
+    "14K": 0.585,
+}
 
 
 def utc_now() -> str:
@@ -44,8 +51,58 @@ def load_audit_events(audit_path: Path) -> list[dict[str, Any]]:
     return events
 
 
+def evaluate_sku_pricing(
+    gold_weight_g: float,
+    karatage: str,
+    spot_24k_inr_per_g: float,
+    making_charge_inr: float,
+    stone_cost_inr: float,
+    unit_cost_inr: float,
+    buffer_pct: float = 6.0,
+    gst_pct: float = 3.0,
+) -> dict[str, Any]:
+    """Compare Daily IBJA Formula Pricing vs Buffered Fixed MSRP in INR (3% GST)."""
+    purity = KARAT_PURITY.get(karatage)
+    if purity is None:
+        raise ValueError(f"Unsupported karatage '{karatage}'. Expected one of {sorted(KARAT_PURITY)}")
+
+    karat_rate = spot_24k_inr_per_g * purity
+    base_gold_value = gold_weight_g * karat_rate
+
+    ibja_subtotal = base_gold_value + making_charge_inr + stone_cost_inr
+    ibja_gst = ibja_subtotal * (gst_pct / 100.0)
+    ibja_total = ibja_subtotal + ibja_gst
+    ibja_margin_pct = ((ibja_subtotal - unit_cost_inr) / ibja_subtotal * 100.0) if ibja_subtotal > 0 else 0.0
+
+    buffered_gold_value = base_gold_value * (1.0 + buffer_pct / 100.0)
+    msrp_subtotal = buffered_gold_value + making_charge_inr + stone_cost_inr
+    msrp_gst = msrp_subtotal * (gst_pct / 100.0)
+    msrp_total = msrp_subtotal + msrp_gst
+    msrp_margin_pct = ((msrp_subtotal - unit_cost_inr) / msrp_subtotal * 100.0) if msrp_subtotal > 0 else 0.0
+
+    return {
+        "karatage": karatage,
+        "karat_rate_inr_per_g": round(karat_rate, 2),
+        "ibja_daily_formula": {
+            "pre_gst_inr": round(ibja_subtotal, 2),
+            "gst_inr": round(ibja_gst, 2),
+            "retail_total_inr": round(ibja_total, 2),
+            "gross_margin_pct": round(ibja_margin_pct, 2),
+        },
+        "buffered_fixed_msrp": {
+            "buffer_pct": buffer_pct,
+            "pre_gst_inr": round(msrp_subtotal, 2),
+            "gst_inr": round(msrp_gst, 2),
+            "retail_total_inr": round(msrp_total, 2),
+            "gross_margin_pct": round(msrp_margin_pct, 2),
+        },
+    }
+
+
 def validate_workspace(root: Path) -> list[str]:
-    """Validate cross-entity integrity, Founder gates, gold reconciliation, and traceability."""
+    """Validate cross-entity integrity, Founder gates, toll-refining AML/KYC,
+    MTO monthly cap, gold conservation, and QR/HUID traceability.
+    """
     errors: list[str] = []
 
     suppliers_data = load_json(root / "DATABASE" / "Suppliers" / "suppliers.json")
@@ -68,15 +125,23 @@ def validate_workspace(root: Path) -> list[str]:
         if req.get("status") == "approved" and not req.get("ceo_reviewed"):
             errors.append(f"Approval {req_id} marked approved without ceo_reviewed=True")
 
-    def require_approved_ref(ref: str | None, context: str) -> None:
+    def require_approved_ref(ref: str | None, context: str, allowed_categories: tuple[str, ...] | None = None) -> dict[str, Any] | None:
         if not ref:
-            errors.append(f"{context}: missing founder_approval_ref")
-            return
+            errors.append(f"{context}: missing approval reference")
+            return None
         req = approvals_by_id.get(ref)
         if not req:
-            errors.append(f"{context}: unknown founder_approval_ref '{ref}'")
-        elif req.get("status") != "approved":
-            errors.append(f"{context}: founder_approval_ref '{ref}' is '{req.get('status')}', not 'approved'")
+            errors.append(f"{context}: unknown approval reference '{ref}'")
+            return None
+        if req.get("status") != "approved":
+            errors.append(f"{context}: approval reference '{ref}' is '{req.get('status')}', not 'approved'")
+            return None
+        if allowed_categories and req.get("category") not in allowed_categories:
+            errors.append(
+                f"{context}: approval '{ref}' has category '{req.get('category')}', expected {allowed_categories}"
+            )
+            return None
+        return req
 
     suppliers_by_id: dict[str, dict[str, Any]] = {}
     for sup in suppliers_data.get("records", []):
@@ -90,7 +155,7 @@ def validate_workspace(root: Path) -> list[str]:
             certs = sup.get("certifications", [])
             if not any(c.get("verified") is True for c in certs):
                 errors.append(f"Supplier {sid}: approved without at least one verified certification")
-            require_approved_ref(sup.get("founder_approval_ref"), f"Supplier {sid}")
+            require_approved_ref(sup.get("founder_approval_ref"), f"Supplier {sid}", ("supplier",))
 
     lots_by_id: dict[str, dict[str, Any]] = {}
     for lot in inventory_data.get("gold_lots", []):
@@ -104,15 +169,21 @@ def validate_workspace(root: Path) -> list[str]:
         elif lot.get("status") not in ("quoted", "pending_founder") and suppliers_by_id[sid].get("status") != "approved":
             errors.append(f"GoldLot {lid}: supplier '{sid}' is not approved")
         if lot.get("status") in ("purchased_unverified", "verified_in_stock", "allocated"):
-            require_approved_ref(lot.get("founder_approval_ref"), f"GoldLot {lid}")
+            require_approved_ref(lot.get("founder_approval_ref"), f"GoldLot {lid}", ("purchase",))
         if lot.get("status") in ("verified_in_stock", "allocated"):
             if not lot.get("assay_verified") or lot.get("assay_purity_pct") is None:
                 errors.append(f"GoldLot {lid}: in stock/allocated without verified assay")
             if not lot.get("recycled_origin_cert_ref"):
                 errors.append(f"GoldLot {lid}: missing recycled_origin_cert_ref")
+            if lot.get("source_channel") == "scrap_toll_refined":
+                if not lot.get("aml_kyc_verified"):
+                    errors.append(f"GoldLot {lid}: scrap_toll_refined requires aml_kyc_verified=True")
+                if not lot.get("net_pure_gold_yield_g") or float(lot.get("net_pure_gold_yield_g", 0)) <= 0:
+                    errors.append(f"GoldLot {lid}: scrap_toll_refined requires positive net_pure_gold_yield_g")
 
     skus_by_id = {s["sku"]: s for s in products_data.get("skus", []) if "sku" in s}
 
+    cap_usage_g: dict[str, float] = {}
     batches_by_id: dict[str, dict[str, Any]] = {}
     for batch in inventory_data.get("production_batches", []):
         bid = batch.get("batch_id", "<missing>")
@@ -129,8 +200,16 @@ def validate_workspace(root: Path) -> list[str]:
             errors.append(f"Batch {bid}: unknown lot_id '{lid}'")
         elif lots_by_id[lid].get("status") not in ("verified_in_stock", "allocated"):
             errors.append(f"Batch {bid}: lot '{lid}' is not verified_in_stock/allocated")
+
+        order_mode = batch.get("order_mode", "mto_bespoke")
         if batch.get("stage") != "pending_founder":
-            require_approved_ref(batch.get("founder_approval_ref"), f"Batch {bid}")
+            if order_mode == "mto_standard" and batch.get("mto_cap_ref") and not batch.get("founder_approval_ref"):
+                cap_ref = batch["mto_cap_ref"]
+                require_approved_ref(cap_ref, f"Batch {bid}", ("mto_monthly_cap",))
+                cap_usage_g[cap_ref] = cap_usage_g.get(cap_ref, 0.0) + float(batch.get("gold_issued_g", 0))
+            else:
+                require_approved_ref(batch.get("founder_approval_ref"), f"Batch {bid}", ("production",))
+
         if batch.get("stage") == "completed":
             issued = float(batch.get("gold_issued_g", 0))
             reconciled = (
@@ -143,6 +222,13 @@ def validate_workspace(root: Path) -> list[str]:
                     f"Batch {bid}: gold reconciliation mismatch (issued={issued:.3f}g, accounted={reconciled:.3f}g)"
                 )
 
+    for cap_ref, used_g in cap_usage_g.items():
+        cap_req = approvals_by_id.get(cap_ref)
+        if cap_req and cap_req.get("mto_cap_limit_g") is not None:
+            limit_g = float(cap_req["mto_cap_limit_g"])
+            if used_g > limit_g + 1e-6:
+                errors.append(f"MTO cap '{cap_ref}' exceeded: issued={used_g:.2f}g > limit={limit_g:.2f}g")
+
     traces_by_id: dict[str, dict[str, Any]] = {}
     for trace in inventory_data.get("trace_records", []):
         tid = trace.get("trace_id", "<missing>")
@@ -153,10 +239,20 @@ def validate_workspace(root: Path) -> list[str]:
             errors.append(f"Trace {tid}: unknown lot_id '{trace.get('lot_id')}'")
         if trace.get("batch_id") not in batches_by_id:
             errors.append(f"Trace {tid}: unknown batch_id '{trace.get('batch_id')}'")
-        if trace.get("sku") not in skus_by_id:
-            errors.append(f"Trace {tid}: unknown sku '{trace.get('sku')}'")
-        if trace.get("qc_verdict") == "pass" and not trace.get("hallmark_code"):
-            errors.append(f"Trace {tid}: qc_verdict='pass' requires hallmark_code")
+        sku_id = trace.get("sku")
+        if sku_id not in skus_by_id:
+            errors.append(f"Trace {tid}: unknown sku '{sku_id}'")
+        if trace.get("qc_verdict") == "pass":
+            if not trace.get("hallmark_code"):
+                errors.append(f"Trace {tid}: qc_verdict='pass' requires hallmark_code")
+            if not trace.get("qr_passport_url"):
+                errors.append(f"Trace {tid}: qc_verdict='pass' requires qr_passport_url")
+            if not trace.get("physical_card_issued"):
+                errors.append(f"Trace {tid}: qc_verdict='pass' requires physical_card_issued=True")
+            sku_obj = skus_by_id.get(sku_id, {})
+            stone_type = sku_obj.get("stone_specs", {}).get("stone_type", "none")
+            if stone_type != "none" and not trace.get("stone_cert_ref"):
+                errors.append(f"Trace {tid}: SKU '{sku_id}' includes {stone_type} and requires stone_cert_ref")
 
     for order in orders_data.get("orders", []):
         oid = order.get("order_id", "<missing>")
@@ -225,7 +321,7 @@ def generate_executive_report(root: Path) -> Path:
 
     report_path = root / "REPORTS" / "Executive_Status_Report.md"
     lines = [
-        "# Executive Status Report — Recycled Gold Jewellery",
+        "# Executive Status Report — Recycled Gold Jewellery (India / INR)",
         "",
         f"- **Generated At**: `{utc_now()}`",
         f"- **System Integrity**: `{'PASS' if not validation_errors else f'FAIL ({len(validation_errors)} issues)'}`",
@@ -235,11 +331,11 @@ def generate_executive_report(root: Path) -> Path:
         "| Metric | Count / Value |",
         "| :--- | :--- |",
         f"| Registered Suppliers | {len(suppliers)} ({sum(1 for s in suppliers if s.get('status') == 'approved')} approved) |",
-        f"| Recycled Gold Lots | {len(lots)} ({sum(float(l.get('gross_weight_g', 0)) for l in lots):.2f} g total) |",
+        f"| Recycled Gold Lots | {len(lots)} ({sum(float(l.get('gross_weight_g', 0)) for l in lots):.2f} g gross) |",
         f"| Product SKUs | {len(skus)} |",
         f"| Production Batches | {len(batches)} |",
-        f"| Verified Trace Records | {len(traces)} ({sum(1 for t in traces if t.get('qc_verdict') == 'pass')} passed) |",
-        f"| Sales Orders | {len(orders)} (Paid revenue: {total_revenue:,.2f}) |",
+        f"| Verified Trace Records (BIS HUID + QR) | {len(traces)} ({sum(1 for t in traces if t.get('qc_verdict') == 'pass')} passed) |",
+        f"| Sales Orders | {len(orders)} (Paid revenue: INR {total_revenue:,.2f}) |",
         f"| Pending Founder Approvals | {len(pending_approvals)} |",
         f"| Audit Trail Events | {len(events)} |",
         "",
@@ -272,6 +368,15 @@ def main(argv: list[str] | None = None) -> int:
     audit_p.add_argument("--ceo-reviewed", action="store_true")
     audit_p.add_argument("--approval-ref", default=None)
 
+    price_p = sub.add_parser("pricing-eval", help="Compare Daily IBJA Formula vs Buffered Fixed MSRP in INR")
+    price_p.add_argument("--weight-g", type=float, required=True)
+    price_p.add_argument("--karat", choices=sorted(KARAT_PURITY), required=True)
+    price_p.add_argument("--spot-24k-inr", type=float, required=True)
+    price_p.add_argument("--making-inr", type=float, required=True)
+    price_p.add_argument("--stone-inr", type=float, default=0.0)
+    price_p.add_argument("--unit-cost-inr", type=float, required=True)
+    price_p.add_argument("--buffer-pct", type=float, default=6.0)
+
     args = parser.parse_args(argv)
     if args.command == "validate":
         errs = validate_workspace(args.root)
@@ -296,6 +401,18 @@ def main(argv: list[str] | None = None) -> int:
             founder_approval_ref=args.approval_ref,
         )
         print(json.dumps(evt))
+        return 0
+    if args.command == "pricing-eval":
+        res = evaluate_sku_pricing(
+            gold_weight_g=args.weight_g,
+            karatage=args.karat,
+            spot_24k_inr_per_g=args.spot_24k_inr,
+            making_charge_inr=args.making_inr,
+            stone_cost_inr=args.stone_inr,
+            unit_cost_inr=args.unit_cost_inr,
+            buffer_pct=args.buffer_pct,
+        )
+        print(json.dumps(res, indent=2))
         return 0
     return 1
 

@@ -1,21 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "product-sku.schema.json",
-  "title": "Jewellery Product SKU",
+  "title": "Jewellery Product SKU (INR / BIS HUID / Lab-Grown Stone Spec)",
   "type": "object",
-  "required": ["sku", "name", "category", "karatage", "target_weight_g", "estimated_unit_cost", "status"],
+  "required": ["sku", "name", "category", "karatage", "target_weight_g", "fulfillment_mode", "estimated_unit_cost", "status"],
   "properties": {
     "sku": { "type": "string", "pattern": "^SKU-[A-Z0-9-]+$" },
     "name": { "type": "string" },
     "collection": { "type": "string" },
     "category": { "type": "string", "enum": ["ring", "necklace", "earring", "bracelet", "pendant", "bangle", "bespoke"] },
-    "karatage": { "type": "string" },
+    "karatage": { "type": "string", "enum": ["14K", "18K", "22K", "24K"] },
     "alloy_color": { "type": "string" },
     "target_weight_g": { "type": "number", "exclusiveMinimum": 0 },
     "wastage_allowance_pct": { "type": "number", "minimum": 0, "maximum": 25 },
+    "fulfillment_mode": { "type": "string", "enum": ["made_to_order", "ready_to_ship"] },
+    "lead_time_days": { "type": "integer", "minimum": 1 },
+    "stone_specs": {
+      "type": "object",
+      "required": ["stone_type"],
+      "properties": {
+        "stone_type": { "type": "string", "enum": ["none", "lab_grown_diamond", "lab_grown_gemstone"] },
+        "carat_weight": { "type": ["number", "null"], "minimum": 0 },
+        "cert_lab": { "type": ["string", "null"] }
+      }
+    },
+    "making_charge_inr": { "type": "number", "minimum": 0 },
+    "stone_cost_inr": { "type": "number", "minimum": 0 },
     "estimated_unit_cost": { "type": "number", "minimum": 0 },
+    "pricing_model": { "type": "string", "enum": ["ibja_daily_formula", "buffered_fixed_msrp"] },
     "retail_price": { "type": ["number", "null"], "minimum": 0 },
-    "currency": { "type": "string" },
+    "gst_pct": { "type": "number", "default": 3.0 },
+    "currency": { "type": "string", "default": "INR" },
     "status": { "type": "string", "enum": ["concept", "cad_ready", "costed", "approved_for_production", "active_listing", "archived"] }
   }
 }
