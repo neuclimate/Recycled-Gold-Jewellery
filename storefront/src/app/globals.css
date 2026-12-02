@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf7f0;
+  --foreground: #181a18;
+  --gold-primary: #c99738;
+  --gold-champagne: #e5c158;
+  --gold-deep: #9a6f1f;
+  --climate-forest: #11382b;
+  --climate-moss: #2d6a4f;
+  --climate-sage: #d8e4dc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold-primary: var(--gold-primary);
+  --color-gold-champagne: var(--gold-champagne);
+  --color-gold-deep: var(--gold-deep);
+  --color-climate-forest: var(--climate-forest);
+  --color-climate-moss: var(--climate-moss);
+  --color-climate-sage: var(--climate-sage);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.gold-shimmer {
+  background: linear-gradient(120deg, #9a6f1f 0%, #c99738 45%, #e5c158 70%, #b78628 100%);
+}

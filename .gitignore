@@ -24,3 +24,8 @@ temp/
 # Python
 __pycache__/
 *.pyc
+
+# Next.js Storefront
+storefront/node_modules/
+storefront/.next/
+storefront/out/

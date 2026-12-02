@@ -1,3 +1,19 @@
 {
-  "locks": {}
+  "locks": {
+    "SPRINT1-BRAND": {
+      "owner_agent": "05-Marketing",
+      "scope": "COMPANY/Brand_Guidelines.md, DEPARTMENTS/05-Marketing/branding/, Canva templates",
+      "status": "completed"
+    },
+    "SPRINT1-STOREFRONT": {
+      "owner_agent": "06-Sales-Ecommerce",
+      "scope": "storefront/ Next.js MVP + INR/IBJA pricing display",
+      "status": "completed"
+    },
+    "SPRINT1-QR-PASSPORT": {
+      "owner_agent": "04-Quality-Compliance",
+      "scope": "storefront/src/app/passport/[traceId]/ QR Digital Passport route",
+      "status": "completed"
+    }
+  }
 }
