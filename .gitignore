@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+secrets/
+
+# Logs & Temp
+*.log
+*.tmp
+tmp/
+temp/
