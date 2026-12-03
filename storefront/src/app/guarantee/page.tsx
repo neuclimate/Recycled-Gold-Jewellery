@@ -13,7 +13,7 @@ export default function GuaranteePage() {
         <p className="mt-3 text-sm leading-relaxed text-[#181a18]/75">
           Every NeuClimate piece crafted in recycled 14K, 18K, or 22K gold and certified lab-grown
           diamonds carries long-term value protection backed by your BIS HUID mark and scannable QR
-          Digital Passport. *(Drafted policy pending Founder Gate 5 activation.)*
+          Digital Passport.
         </p>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">

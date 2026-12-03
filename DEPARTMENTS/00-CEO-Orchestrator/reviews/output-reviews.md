@@ -12,3 +12,5 @@
 | `2026-12-03` | `06-Sales-Ecommerce` | `Exchange_Buyback_Policy.md` & `storefront/src/app/guarantee/page.tsx` | `Approved` | 100% Lifetime Exchange / 80% Buyback with 15-day QC gate; `next build` & `eslint` passed; queued under `APR-005` |
 | `2026-12-03` | `05-Marketing` | `kolkata-microcreator-tollrefining-kit.md` | `Approved` | INR 20k zero-ad-burn creator & toll-refining campaign aligned with `APR-004` |
 | `2026-12-03` | `08-Finance-Accounts` | `inr-2l-seed-budget.md` & live Google Sheet `1sXG8IwRMcCXX_-7gDHp21J4JMFO4AVP_8-EsiIoJmPs` | `Approved` | INR 2,00,000 allocation validated; 5 tabs formatted & formulas live; `APR-001..005` queued for Founder sign-off |
+| `2026-12-03` | `01-Procurement` | `rfq-kyc-packets.md` & `rfq-tracker.md` (`APR-001` approved) | `Approved` | Outreach & KYC packets ready for `SUP-001..009`; suppliers stay `prospective` until certs verified |
+| `2026-12-03` | `02-Design-Product` & `06-Sales-Ecommerce` | `skus.json`, `sku-catalog.md`, `Exchange_Buyback_Policy.md`, `/guarantee` (`APR-005` approved) | `Approved` | 6 MTO SKUs registered (`cad_ready`), Exchange/Buyback policy activated, `next build` & `eslint` passed |

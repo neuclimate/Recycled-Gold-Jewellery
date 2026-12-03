@@ -1,7 +1,7 @@
 # Exchange, Buyback & Circular Guarantee Policy — NeuClimate (`neuclimate.com`)
 
 **Owners**: `06-Sales-Ecommerce` & `08-Finance-Accounts`  
-**Status**: Drafted for Founder Approval (`Gate 5`)
+**Status**: Active — Approved under `APR-005` (`2026-12-03`)
 
 ## 1. 100% Lifetime Upgrade Exchange
 Customers may upgrade any NeuClimate `14K`, `18K`, or `22K` jewellery piece at any time:

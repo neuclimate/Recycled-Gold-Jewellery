@@ -11,9 +11,9 @@
       "amount": 0,
       "currency": "INR",
       "linked_ids": { "supplier_ids": ["SUP-001", "SUP-002", "SUP-003", "SUP-004", "SUP-005", "SUP-006", "SUP-007", "SUP-008", "SUP-009"] },
-      "status": "pending",
-      "decided_at": null,
-      "founder_notes": null
+      "status": "approved",
+      "decided_at": "2026-12-03T16:25:27+05:30",
+      "founder_notes": "Approved via Founder Gate check; proceed with KYC & RFQ collection."
     },
     {
       "request_id": "APR-002",
@@ -71,9 +71,9 @@
       "amount": 0,
       "currency": "INR",
       "linked_ids": {},
-      "status": "pending",
-      "decided_at": null,
-      "founder_notes": null
+      "status": "approved",
+      "decided_at": "2026-12-03T16:25:27+05:30",
+      "founder_notes": "Approved via Founder Gate check; activate policy & dual pricing pilot."
     }
   ]
 }
