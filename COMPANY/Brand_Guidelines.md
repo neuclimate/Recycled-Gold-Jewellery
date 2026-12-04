@@ -1,31 +1,32 @@
 # Brand Guidelines — NeuClimate (`neuclimate.com`)
 
+> Unified design system carrying forward the live **NeuClimate** (`https://www.neuclimate.com`) corporate aesthetic—high-contrast midnight navy, crisp cool neutrals, geometric `Montserrat` typography, twin-leaf emblem, and borderless editorial rhythm—elevated with **burnished recycled gold** accents for fine jewellery.
+
 ## 1. Brand Identity
 - **Brand Name**: **NeuClimate**
+- **Tagline**: `TRANSFORMING TODAY FOR A NEW CLIMATE`
+- **Jewellery Promise**: *Pure Recycled Gold. Zero New Mining. Complete Provenance.*
 - **Domain & Digital Passport Host**: `https://neuclimate.com` (`https://neuclimate.com/passport/<Trace-ID>`)
-- **Primary Hub**: **Kolkata, West Bengal, India** (Master Karigar Workshop Network & Private Appointment Salon)
-- **Category**: Ethical, climate-positive fine jewellery handcrafted in **100% verified recycled 18K & 22K gold** and **certified lab-grown diamonds & gemstones**.
-- **Promise**: *Pure Gold. Zero New Mining. Complete Provenance.*
+- **Primary Hub**: **Kolkata, West Bengal, India**
 
-## 2. Color System (Golden Theme + Climate-Friendly Palette)
+## 2. Color System (`neuclimate.com` Base + Recycled Gold Accents)
 
 | Token | Name | Hex | Role |
 | :--- | :--- | :--- | :--- |
-| `--gold-primary` | **Burnished Recycled Gold** | `#C99738` | Primary brand accent, borders, CTAs, luxury highlights |
-| `--gold-champagne` | **Champagne Gold** | `#E5C158` | Subtle gradients, icons, active badges |
-| `--gold-deep` | **Antique Karigar Gold** | `#9A6F1F` | Hover states, fine typography accents |
-| `--climate-forest` | **Deep Climate Forest** | `#11382B` | Primary dark surface, luxury contrast backdrop, trust badges |
-| `--climate-moss` | **Botanical Moss** | `#2D6A4F` | Sustainability callouts, verified recycled-origin pills |
-| `--climate-sage` | **Circular Sage** | `#D8E4DC` | Soft surface tint for provenance & environmental cards |
-| `--surface-ivory` | **Warm Alabaster** | `#FAF7F0` | Primary light editorial background |
-| `--ink-charcoal` | **Charcoal Obsidian** | `#181A18` | Primary body copy |
+| `--navy-midnight` | **Deep Midnight Navy** | `#0D1B2B` | Full-bleed hero, appointment/CTA bands, footer anchor |
+| `--black-primary` | **Pure Black** | `#000000` | Sticky scrolled header, primary form submit pills |
+| `--charcoal-pill` | **Dark Slate Charcoal** | `#21272E` | Hero dual pill CTAs (`border-radius: 28px`) |
+| `--surface-white` | **Pure White** | `#FFFFFF` | Primary light content sections |
+| `--surface-light` | **Cool Off-White** | `#F1F1F1` | Alternating editorial bands & flat form inputs |
+| `--surface-mid` | **Cool Medium Grey** | `#DBDBDB` | Section header bands & subtle dividers |
+| `--ink-heading` | **Deep Ink** | `#0D141A` | Primary headings on light backgrounds |
+| `--ink-body` | **Cool Slate Grey** | `#56585E` | Body copy & muted labels on light backgrounds |
+| `--gold-primary` | **Burnished Recycled Gold** | `#C99738` | Jewellery metallic highlight, subtle accents, Trace badges |
+| `--gold-champagne` | **Champagne Gold** | `#E5C158` | Gold text/highlights on `#0D1B2B` midnight navy |
+| `--whatsapp-green` | **WhatsApp Clienteling** | `#25D366` | Floating bottom-right clienteling action button |
 
-## 3. Typography & Aesthetic Direction
-- **Display Serif**: `Cormorant Garamond` (editorial headings, collection titles, authenticity certificate headers).
-- **Body & Technical Sans**: `Plus Jakarta Sans` / `Inter` (pricing breakdowns, `INR` figures, `BIS HUID`, `Trace ID` specs).
-- **Monospace Provenance**: `JetBrains Mono` (`Trace ID`, `BIS HUID`, assay purity %, and certificate codes).
-- **Visual Feel**: Warm golden light meeting deep botanical forest tones—signaling both heirloom Indian goldsmith craft (Kolkata karigari) and measurable climate responsibility.
-
-## 4. Tone of Voice & Claim Guardrails
-- **Refined, Verifiable, Zero-Greenwashing**: Every climate or recycled-gold claim must trace to a verified `SUP-xxx`, `LOT-xxx`, `BIS HUID`, and `IGI`/`SGL`/`GIA` certificate in `DATABASE/`.
-- **Clear Pricing Transparency**: Always present `INR` breakdown (Gold Weight × Rate + Making Charge + Stone Cost + `3% GST`) and `10–14` day Made-to-Order lead time clearly.
+## 3. Typography & Visual Rhythm
+- **Primary Font**: **`Montserrat`** (`100`, `400`, `500`, `700`) — bold `700` headings (`H1 64px/40px`, `H2 56px/36px`, `H6 24px`), `16px–18px` body (`line-height: 1.5em`), `16px` `500` pill buttons.
+- **Monospace Provenance**: `JetBrains Mono` (`Trace ID`, `BIS HUID`, assay purity %, and `INR` figures).
+- **Emblem**: Signature white **twin-leaf mark** paired with `NeuClimate` wordmark.
+- **Cards & Layout**: `max-width: 1224px` container, borderless rounded-corner media/cards (`16px` radius) sitting cleanly on alternating `#FFFFFF`, `#F1F1F1`, and `#0D1B2B` bands, pill-shaped CTAs (`999px` / `28px`), and `#25D366` floating WhatsApp button.

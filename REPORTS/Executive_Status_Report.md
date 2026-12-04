@@ -1,6 +1,6 @@
 # Executive Status Report — Recycled Gold Jewellery (India / INR)
 
-- **Generated At**: `2026-12-03T10:58:29+00:00`
+- **Generated At**: `2026-12-04T05:05:39+00:00`
 - **System Integrity**: `PASS`
 
 ## Operational Snapshot
@@ -14,4 +14,4 @@
 | Verified Trace Records (BIS HUID + QR) | 0 (0 passed) |
 | Sales Orders | 0 (Paid revenue: INR 0.00) |
 | Pending Founder Approvals | 3 |
-| Audit Trail Events | 13 |
+| Audit Trail Events | 14 |

@@ -1,36 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf7f0;
-  --foreground: #181a18;
+  --background: #ffffff;
+  --foreground: #0d141a;
+  --navy-midnight: #0d1b2b;
+  --black-primary: #000000;
+  --charcoal-pill: #21272e;
+  --surface-light: #f1f1f1;
+  --surface-mid: #dbdbdb;
+  --ink-body: #56585e;
   --gold-primary: #c99738;
   --gold-champagne: #e5c158;
   --gold-deep: #9a6f1f;
-  --climate-forest: #11382b;
-  --climate-moss: #2d6a4f;
-  --climate-sage: #d8e4dc;
+  --accent-blue: #176be0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navy-midnight: var(--navy-midnight);
+  --color-charcoal-pill: var(--charcoal-pill);
+  --color-surface-light: var(--surface-light);
+  --color-ink-body: var(--ink-body);
   --color-gold-primary: var(--gold-primary);
   --color-gold-champagne: var(--gold-champagne);
   --color-gold-deep: var(--gold-deep);
-  --color-climate-forest: var(--climate-forest);
-  --color-climate-moss: var(--climate-moss);
-  --color-climate-sage: var(--climate-sage);
-  --font-serif: var(--font-cormorant);
-  --font-sans: var(--font-jakarta);
+  --font-sans: var(--font-montserrat);
   --font-mono: var(--font-jetbrains);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
 }
 
 .gold-shimmer {
-  background: linear-gradient(120deg, #9a6f1f 0%, #c99738 45%, #e5c158 70%, #b78628 100%);
+  background: linear-gradient(120deg, #b78628 0%, #c99738 45%, #e5c158 75%, #b78628 100%);
 }
